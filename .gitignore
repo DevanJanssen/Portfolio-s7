@@ -6,3 +6,6 @@ node_modules
 .astro
 dist
 .vercel
+
+# Screenshots of earlier site versions
+design-history/
