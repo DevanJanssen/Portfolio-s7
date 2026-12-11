@@ -1,77 +1,95 @@
 ---
 title: Rondom Lopengroep
-category: Development & Design
+category: Development
 year: 2026
-order: 1
-intro: 'Placeholder: what the project is, who it was for, and the goal in one sentence.'
-role: Developer & Designer
-context: 'Placeholder: client, school or self-initiated'
-focus: 'Placeholder: research, UI design, front-end'
+order: 2
+intro: 'Rondom offers many kinds of care, spread over separate websites. I helped build the one site that brings them together and starts with what you need.'
+role: Developer
+context: 'Client work at Stofloos, in a team'
+focus: 'Front-end, component library, CMS blocks'
 cover: ./cover.png
 coverAlt: Rondom logo with the tagline “Het leven loopt lekkerder.”
 coverFit: contain
 coverBackground: '#ffffff'
 ---
 
-<Section title="Why Rondom">
-Placeholder: context about the client and what they do.
+import homepage from './homepage.jpg'
+import careChoices from './care-choices.jpg'
+import selectBodypart from './select-bodypart.png'
+import walkingMan from './walking-man.png'
+import appCarousel from './app-download-carousel.png'
+import valueCards from './value-cards.png'
 
-Placeholder: how you got involved and what you noticed.
+<Section title="The challenge">
+Rondom is a healthcare group that offers podiatry, but also occupational therapy, psychology, physiotherapy and lifestyle advice. Its websites didn’t show that. Different parts of the group had their own site, and those sites were dated and hard to update.
 
-Placeholder: the biggest gap, in one sentence.
+For patients that was confusing. If your knee hurts, you know where the pain is, but not always which kind of care you need. And on a website about podiatry, you won’t find out that a lifestyle coach could help too.
 
 </Section>
 
-<Section title="What users told me">
-Placeholder: how you did research (survey, interviews, analytics) and the main findings.
+<Callout>You know where it hurts. You don’t always know who to see.</Callout>
+
+<Section title="Start with the person">
+The new site brings all care together and turns the question around. Each kind of care comes with a sentence a patient could say, such as “I have trouble with daily activities” or “I want to feel healthier”.
+
+I built the card that these choices are made of.
+
 </Section>
 
-<Numbered
-  items={[
-    { title: 'Pain point one', text: 'Placeholder: one or two sentences explaining it.' },
-    { title: 'Pain point two', text: 'Placeholder: one or two sentences explaining it.' },
-    { title: 'Pain point three', text: 'Placeholder: one or two sentences explaining it.' },
-    { title: 'Pain point four', text: 'Placeholder: one or two sentences explaining it.' },
+<Figure src={careChoices} alt="Six cards on the Rondom homepage, each with an icon, a kind of care and a sentence such as “Ik heb een klacht bij lopen of bewegen”." caption="“Find the care that suits you” on the homepage." />
+
+<Section title="Or point to where it hurts">
+The old podiatry site let you choose from four areas, such as knee or back. The new body part picker has nine, from foot to head. You don’t need to know a medical term to get to the right information.
+</Section>
+
+<Figure src={selectBodypart} alt="Grid of nine cards with an icon and the name of a body part." caption="The body part picker." fit="contain" background="#ffffff" />
+
+<Section title="Components before pages">
+I started in Storybook, where you build and view components on their own. Cards, filters, carousels and the FAQ came first, pages later.
+
+Many of them then became blocks in the CMS. I added more than 35, so Rondom’s editors can put together a page without a developer.
+
+</Section>
+
+<Gallery
+  columns={3}
+  ratio="4 / 3"
+  images={[
+    { src: appCarousel, alt: 'Three phones showing screens of the Rondom app.', caption: 'App carousel.', fit: 'contain', background: '#f5f5f5' },
+    { src: valueCards, alt: 'A row of six cards, each with an icon and a core value.', caption: 'Value cards.', fit: 'contain', background: '#f5f5f5' },
+    { src: walkingMan, alt: 'A small figure walking along a dotted line.', caption: 'The walking man.', fit: 'contain', background: '#ededed' },
   ]}
 />
 
-<Callout>Placeholder: the problem statement in one line.</Callout>
+<Section title="Editors couldn’t tell the blocks apart">
+More blocks also meant a longer list to choose from, and the names came from us developers. An editor had to guess what a block would look like.
 
-<Section title="From sketches to structure">
-Placeholder: sketches and early layouts, what you tried.
+So I gave the blocks clearer names and a preview image. Now you see what you are adding before you add it.
 
-<Figure alt="Sketches or paper wireframes" caption="Placeholder caption." ratio="4 / 3" />
 </Section>
 
-<Section title="Design decisions">
-Placeholder: each image compares the old version (left) with the new one (right).
+<Section title="When is a card finished?">
+The hardest part was the feedback. The site kept growing while new comments came in, and a change to one component shows up on every page that uses it.
+
+The care card is a good example. I built it in May. In July I changed it to match a new design and moved the arrow back to the middle a day later. In August the cards on a phone went from two columns to one, back to two and then to one again, all within a week.
+
 </Section>
 
-<BeforeAfter beforeAlt="Old version" afterAlt="New version">
-**Decision one:** Placeholder: what changed and which problem it solves.
-</BeforeAfter>
-
-<BeforeAfter beforeAlt="Old version" afterAlt="New version">
-**Decision two:** Placeholder: what changed and which problem it solves.
-</BeforeAfter>
+<Figure src={homepage} alt="Homepage of the Rondom website, with a quick menu for appointments, locations and more." caption="The homepage of rondomlopengroep.nl." />
 
 <Section title="The result">
-Placeholder: what the end result does better, concretely.
-
-Placeholder: how it was tested, and what the next step would be.
-
+The new site is live at [rondomlopengroep.nl](https://rondomlopengroep.nl), built with Next.js and Payload CMS. In October I also worked on the livestreams, where editors manage polls and chat messages.
 </Section>
 
-<Figure alt="Final screens on several devices" caption="Placeholder caption." />
-
-<Section title="Reflection">
-Placeholder: one line on what this project meant to you.
+<Section title="What I learned">
+I worked on this site from April to October 2026, with several developers in the same code.
 </Section>
 
 <Numbered
   items={[
-    { title: 'Learning one', text: 'Placeholder.' },
-    { title: 'Learning two', text: 'Placeholder.' },
-    { title: 'What’s next', text: 'Placeholder.' },
+    { title: 'Start with components', text: 'Building them separately first made it much easier to put pages together later.' },
+    { title: 'Small screens first', text: 'We kept adjusting phone layouts until late in the project. I want to start there sooner.' },
+    { title: 'Editors are users too', text: 'A clear name and a preview image matter as much to them as a clear button does to a visitor.' },
+    { title: 'Agree on who changes what', text: 'When several people work on one component, you need to talk before you change it.' },
   ]}
 />

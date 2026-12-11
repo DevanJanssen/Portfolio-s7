@@ -1,0 +1,124 @@
+---
+title: Vitalis
+category: Development & Design
+year: 2026
+order: 4
+intro: 'Vitalis has many care innovations that few residents know about. I design and build prototypes that help their families discover what could make daily life easier.'
+role: Developer & Designer
+context: 'Fontys HCD Industry Project, in a team of five for Vitalis WoonZorg Groep'
+focus: 'Concept development, prototyping, front-end'
+cover: ./cover.jpg
+coverAlt: Illustrated living room with an older woman and a family member, and buttons on the objects that can help her.
+---
+
+import chatWireframes from './chat-wireframes.png'
+import chatDesign from './chat-design.png'
+import familyWalk from './family-walk.jpg'
+import familyWalkAid from './family-walk-aid.jpg'
+import innovationMap from './innovation-map.jpg'
+import innovationMapRoom from './innovation-map-room.jpg'
+import innovationMapDetails from './innovation-map-details.jpg'
+
+<Section title="The challenge">
+Vitalis is a Dutch care organisation for older people. It has medicine dispensers, stocking aids and even a small talking robot that gives reminders. But they don’t reach enough of the people they are meant for.
+
+The brief named three reasons: people don’t know what exists, they don’t know who it is for, and asking to try something feels like a big step.
+
+Our question became: how can Vitalis make its innovations easy to discover, understand and try?
+
+</Section>
+
+<Section title="Listening to residents">
+We started with the residents themselves. A teammate interviewed four of them, aged 89 to 94, in their shared living room. We also spoke to a care worker.
+
+The interviews confirmed the three barriers, and added something the brief didn’t mention.
+
+</Section>
+
+<Numbered
+  items={[
+    { title: 'Unknown', text: 'None of the four residents could name a device that was available to them.' },
+    { title: '“Not for me”', text: 'They saw devices as something for people who are worse off than they are.' },
+    { title: 'Hard to get', text: 'They depend on staff to request something, and asking does not always work.' },
+    { title: 'Not alone', text: 'All four would rather have a family member next to them when they try something new.' },
+  ]}
+/>
+
+<Callout>Residents don’t go looking for innovations. Their families might.</Callout>
+
+<Section title="A different target group">
+That last finding changed the project. The care worker told us that many residents have dementia that is too advanced to think about an innovation themselves. Family members already call and visit, and residents trust them.
+
+So the team shifted from designing for residents to designing for their families. The resident still has the final say.
+
+This is based on one group interview and one care worker, so we treat it as a first signal and not as proof.
+
+</Section>
+
+<Section title="First idea: a chat">
+The team had presented three concepts, and Vitalis chose a digital guide you can talk to. I researched the other two, a smart mirror and a teddy bear with a voice, to see what was worth keeping. The best part of both was that you start from what bothers you, and not from a product list.
+
+I then worked out the guide as a chat for family members, first as wireframes and then as a full design. It asks what is difficult, suggests aids and sends a request to the care team. Medical questions always go to a person.
+
+</Section>
+
+<Figure src={chatWireframes} alt="Eight grey wireframes of a chat, from the welcome screen to a request to the care team." caption="The first wireframes of the chat." />
+
+<Figure src={chatDesign} alt="The same eight chat screens in green, with icons and illustrations." caption="The same flow as a full design." />
+
+<Section title="From asking to exploring">
+There are already a lot of AI chatbots, and ours looked like one more. We wanted something more interactive, that invites family to look around.
+
+That led to the family walk. You follow a resident through her day, from getting up to the night, and open the objects in each room. Every aid shows how it works, who it could suit and what she keeps doing herself.
+
+</Section>
+
+<Gallery
+  columns={2}
+  ratio="16 / 10"
+  images={[
+    { src: familyWalk, alt: 'Start screen with the title “Walk through her day, find what makes it easier”.', caption: 'The start of the family walk.' },
+    { src: familyWalkAid, alt: 'Side panel about Tessa, a small talking robot that gives reminders.', caption: 'One aid, explained step by step.' },
+  ]}
+/>
+
+<Section title="Bringing both together">
+Some people like to look around, and others already know what they want to ask. The innovation map offers both. You can walk through a house with 28 innovations, jump straight to a category, or ask the assistant.
+
+The assistant is scripted and not real AI. It looks for keywords and answers from the same list as the house.
+
+</Section>
+
+<Figure src={innovationMap} alt="Home page of the innovation map, with the house on the left and the assistant on the right." caption="Two ways in: walk through the house or ask the assistant." />
+
+<Section title="What do I do next?">
+Knowing that something exists is only half of it. Family also needs to know how to get it, so every innovation has one of three labels: Vitalis arranges it, you can buy it yourself for less than 100 euros, or ask a caregiver first.
+</Section>
+
+<Gallery
+  columns={2}
+  ratio="16 / 10"
+  images={[
+    { src: innovationMapRoom, alt: 'Illustrated bedroom with dots on the objects and the medicine dispenser selected.', caption: 'A stop in the bedroom.' },
+    { src: innovationMapDetails, alt: 'Side panel that explains how to get the medicine dispenser.', caption: 'The details show who arranges it.' },
+  ]}
+/>
+
+<Section title="Where it stands">
+Vitalis has seen the prototypes. Family members have not tested them yet, so that is the next step. The prices are estimates, and Vitalis still has to check the content.
+
+You can try the [family walk](https://vitalis-family-walk.vercel.app) and the [innovation map](https://vitalis-innovatiekaart.vercel.app) yourself. I built both in HTML, CSS and JavaScript.
+
+</Section>
+
+<Section title="What I learned so far">
+The project is still running, but three things already stand out.
+</Section>
+
+<Numbered
+  items={[
+    { title: 'Talk to users early', text: 'One group interview changed our whole target group, after we had already presented three concepts.' },
+    { title: 'Start from a situation', text: 'People recognise “she forgets her medicine” sooner than the name of a product.' },
+    { title: 'AI isn’t always needed', text: 'A scripted assistant was enough to explore the idea, and it can’t make up an answer.' },
+  ]}
+/>

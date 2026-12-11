@@ -17,10 +17,10 @@ pnpm preview   # serve dist/ locally
 Each project is a folder with an `index.mdx` and its images:
 
 ```
-src/content/projects/hydrowear/
+src/content/projects/stofloos/
   index.mdx
-  cover.jpg
-  screen-1.png
+  cover.png
+  homepage.jpg
 ```
 
 The frontmatter fills the fixed parts of the page (title, list subtitle, intro, Role / Context /

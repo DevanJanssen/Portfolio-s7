@@ -1,0 +1,105 @@
+---
+title: Stofloos
+category: Development
+year: 2026
+order: 1
+intro: 'Stofloos grew from a data partner into an AI agency, but its website still told the old story. I built most of the sections of the new one and worked out how they move.'
+role: Developer
+context: 'Part-time job at Stofloos, in a team'
+focus: 'Front-end, motion, responsive design'
+cover: ./cover.png
+coverAlt: Stofloos logo.
+coverFit: contain
+coverBackground: '#ffffff'
+---
+
+import homepage from './homepage.jpg'
+import startingPoint from './starting-point.jpg'
+import startingPointPhone from './starting-point-phone.jpg'
+import cases from './cases.jpg'
+import casesPhone from './cases-phone.jpg'
+import layerStackFirst from './layer-stack-1.jpg'
+import layerStackSecond from './layer-stack-2.jpg'
+
+<Section title="The challenge">
+Stofloos is the agency where I work. The old website introduced it as a data partner and explained its services in long blocks of text. By 2026 that no longer matched the work: Stofloos helps organisations change how they work with AI.
+
+The new website had to make that clear, both to people who are just starting with AI and to those further along. So the question was: how do you explain something this abstract so that people get it while they scroll?
+
+</Section>
+
+<Figure src={homepage} alt="Homepage of stofloos.nl: a video background with a glass toggle and a sentence underneath." caption="The new homepage. I built the first version of this hero and a colleague developed the animation further." />
+
+<Section title="From a still design to something that moves">
+A colleague designed the screens in Figma. A still image doesn’t show what happens when you scroll, drag or wait, so that part was up to me.
+
+For the sections I built, I had to decide when it starts to move, how fast, and when it should stop.
+
+</Section>
+
+<Section title="Let visitors place themselves">
+“Where do you stand with AI?” is a hard question to answer in words. In the starting point section you answer it by dragging a slider.
+
+While you drag, the advice stays out of the way. It appears when you let go, with the next step that fits: an inspiration session if you are just starting, or an exploration if you are further along.
+
+</Section>
+
+<Figure src={startingPoint} alt="The starting point section, with a slider from “Aan het begin” to “Gevorderd” and advice below it." caption="The slider is a real form control, so it also works with a keyboard." />
+
+<Section title="The section I built twice">
+The cases section took more attempts than any other. In the first version, the cases came in as a stack of browser windows. The page stood still while you scrolled, and the windows slid away one by one.
+
+But every case added almost two screens of scrolling. I spent weeks refining the timing, while the real problem was the idea itself: it took too long to get through.
+
+So I took the stack out. Now the section scrolls along like the rest of the page, and the cases open by themselves, five seconds each. Pick one yourself and it stops. The new version needed about 600 fewer lines of code.
+
+</Section>
+
+<Callout>I was polishing an animation that had to go.</Callout>
+
+<Figure src={cases} alt="The cases section: a list of projects on the left and a large image of the open case on the right." caption="The cases section now. The line above the open case shows when the next one opens." />
+
+<Section title="One idea at a time">
+The layer stack explains what organisations need to get value from AI. Each layer belongs to one point in the list. As you scroll, the top layer lifts off and the next point lights up, so you never have to read everything at once.
+</Section>
+
+<Gallery
+  columns={2}
+  ratio="16 / 10"
+  images={[
+    { src: layerStackFirst, alt: 'A stack of four layers, with the first item in the list highlighted.', caption: 'All layers in place.' },
+    { src: layerStackSecond, alt: 'The same stack with one layer removed and the second item highlighted.', caption: 'One layer gone, next point on.' },
+  ]}
+/>
+
+<Section title="Small screens need their own answer">
+An animation that works on a laptop can be unusable on a phone. There, you swipe through the layers and cases instead of scrolling, and the starting point becomes a single card.
+
+Tablets needed attention of their own, because they are too narrow for the desktop layout and too wide for the phone one. Several sections got a separate tablet layout.
+
+</Section>
+
+<Gallery
+  columns={2}
+  ratio="1 / 1"
+  images={[
+    { src: casesPhone, alt: 'The cases section on a phone, with dots and a pause button under the image.', caption: 'Cases on a phone, with a pause button.', fit: 'contain', background: '#e9e2d6' },
+    { src: startingPointPhone, alt: 'The starting point on a phone, with the question, photo and slider in one oval.', caption: 'The starting point as one card.', fit: 'contain', background: '#e9e2d6' },
+  ]}
+/>
+
+<Section title="The result">
+The new site is live at [stofloos.nl](https://stofloos.nl). It runs on Next.js and Payload CMS, with animations in GSAP. I built more than 20 of its sections as blocks, so colleagues can put together a page themselves.
+</Section>
+
+<Section title="What I learned">
+I still work on the site. These are the lessons I take to the next one.
+</Section>
+
+<Numbered
+  items={[
+    { title: 'Simpler wins', text: 'Taking the stack out improved the cases section more than weeks of refining it.' },
+    { title: 'Design the still version too', text: 'Some people turn animations off. Every section has to make sense when nothing moves.' },
+    { title: 'Try it on real devices', text: 'Phones and tablets took far more work than I expected.' },
+  ]}
+/>
