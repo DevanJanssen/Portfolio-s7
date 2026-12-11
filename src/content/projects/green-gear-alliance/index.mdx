@@ -3,40 +3,78 @@ title: Green Gear Alliance
 category: Development & Design
 year: 2026
 order: 3
-intro: 'Placeholder: what the project is, who it was for, and the goal in one sentence.'
+intro: 'The Green Gear Alliance collects and recycles used workwear. The results were there, but as dry figures. I helped turn them into something people want to look at.'
 role: Developer & Designer
-context: 'Placeholder: client, school or self-initiated'
-focus: 'Placeholder: e.g. branding, UI design, front-end'
+context: 'Client work at Stofloos, in a team'
+focus: 'Front-end, CMS blocks, data visualisation'
 cover: ./cover.jpg
 coverAlt: Green Gear Alliance logo.
 coverFit: contain
 coverBackground: '#ffffff'
 ---
 
-<Section title="About Green Gear Alliance">
-Placeholder: who they are and what they needed.
+import homepage from './homepage.jpg'
+import impactMonitor from './impact-monitor.jpg'
+import impactMonitorPhone from './impact-monitor-phone.jpg'
+import partners from './partners.jpg'
+
+<Section title="The challenge">
+Worn-out workwear, safety shoes and protective equipment often end up as waste. The Green Gear Alliance is an initiative from the industry itself that collects them and gives the material a new use.
+
+That only works if many companies take part, and they want to know what happens to the things they hand in. The answer is a list of categories, kilos and percentages. It is correct, but nobody remembers it.
+
 </Section>
 
-<Callout>Placeholder: the goal of the project in one line.</Callout>
+<Figure src={homepage} alt="Top of the Green Gear Alliance homepage, with the title “Circulariteit dat werkt”." caption="The homepage of greengearalliance.eu. I built the header and banner." />
 
-<Section title="Design">
-Placeholder: visual direction and key design decisions.
+<Callout>How do you make people look at a list of kilos?</Callout>
+
+<Section title="A workshop wall instead of a report">
+Together with a colleague I designed the Impact Monitor. We didn’t want it to look like a page from an annual report, so it became a pegboard, like the ones you find in a workshop.
+
+The chart hangs on it with clothespins, next to photos and stickers. The photos do part of the explaining: you see the carts full of old clothing, and the material that comes out at the end.
+
 </Section>
 
-<Gallery
-  columns={3}
-  ratio="3 / 4"
-  images={[
-    { alt: 'Design screen one' },
-    { alt: 'Design screen two' },
-    { alt: 'Design screen three' },
+<Figure src={impactMonitor} alt="The Impact Monitor: a pegboard with photos and a doughnut chart showing 44,538 kg collected in 2025." caption="The Impact Monitor on the homepage." />
+
+<Section title="From one number to the details">
+The chart starts with one number: 44,538 kilos collected in 2025. Around it you see where that went. Almost half was turned back into fibres, and about a third was recycled from shoes.
+
+The part that ended up as waste is in there too. It is only 1%, but leaving it out would make the rest harder to believe.
+
+</Section>
+
+<Section title="Real data doesn’t fit the design">
+In a design, every number has the perfect length. On the site, the totals change and some labels are long. So the text in the middle of the chart measures itself and shrinks until it fits the circle.
+
+In June I also made the label, colours and photos editable in the CMS. The alliance can update the monitor without a developer.
+
+</Section>
+
+<Figure src={impactMonitorPhone} alt="The Impact Monitor on a phone, with the chart above a list of categories." caption="On a phone, the photos and stickers move above the chart." ratio="1 / 1" fit="contain" background="#e9e2d6" />
+
+<Section title="Too much on one screen">
+Behind the website is a portal where dealers order collection bags, manage their customers and follow their results. All of that competes for attention on the same screen.
+
+I worked on the layout of the dashboard and the partners page. On the dashboard I grouped the information into cards. On the partners page you choose what you need: cards to browse, or a table to compare.
+
+</Section>
+
+<Section title="The result">
+The site is live at [greengearalliance.eu](https://www.greengearalliance.eu), with the Impact Monitor on the homepage. I also built the footer and the blocks for the agenda, partners and webinars. The site runs on Next.js and Payload CMS.
+</Section>
+
+<Figure src={partners} alt="Logos of the brands that support the Green Gear Alliance." caption="The partners block." />
+
+<Section title="What I learned">
+I worked on this project from January to June 2026. Three things I took from it.
+</Section>
+
+<Numbered
+  items={[
+    { title: 'Data needs a story', text: 'A chart shows how much. The photos around it show what it is about.' },
+    { title: 'Design with real data', text: 'Long labels and large numbers break a neat design, so it helps to use them from the start.' },
+    { title: 'A big codebase is teamwork', text: 'Several developers worked in the same code. My part had to fit in with theirs.' },
   ]}
 />
-
-<Section title="Development">
-Placeholder: how it was built.
-</Section>
-
-<Section title="Reflection">
-Placeholder: what you learned and what you would do differently.
-</Section>

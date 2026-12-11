@@ -1,8 +1,8 @@
 export const site = {
   name: 'Devan Janssen',
-  role: 'Creative developer',
+  role: 'Software Developer',
   url: 'https://devanjanssen.com',
-  description: 'Portfolio of Devan Janssen, creative developer and Fontys ICT student.',
+  description: 'Portfolio of Devan Janssen, software developer and Fontys ICT student.',
   nav: [
     { label: 'Home', href: '/' },
     { label: 'Projects', href: '/projects/' },
