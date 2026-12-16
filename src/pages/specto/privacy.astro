@@ -1,0 +1,198 @@
+---
+import Base from '../../layouts/Base.astro'
+---
+
+<Base
+  title="Specto privacy policy"
+  description="How the Specto video player handles your data: an end-to-end encrypted library, no ads and no tracking."
+>
+  <article class="policy">
+    <p class="mono kicker">Specto</p>
+    <h1>Privacy policy</h1>
+    <p class="mono updated">Last updated: 16 December 2026</p>
+
+    <p class="lede">
+      Specto is a video player for your own playlists and media servers. Your library is encrypted
+      on your device before it is synced, so I can't read it.
+    </p>
+    <p>
+      This policy covers the Specto apps for Android, iPhone, iPad, Apple TV and Mac. Specto is made
+      by Devan Janssen in the Netherlands, who is responsible for your data under the GDPR. Questions:{" "}
+      <a href="mailto:devanjanssen@gmail.com">devanjanssen@gmail.com</a>.
+    </p>
+
+    <h2>The short version</h2>
+    <ul>
+      <li>No ads, no analytics, no tracking and no selling of data.</li>
+      <li>
+        Your playlists, servers, logins, API keys, profiles, settings, watch progress and watchlist
+        are end-to-end encrypted. The server only stores locked data it can't open.
+      </li>
+      <li>
+        With an account, the server knows your email address and username. Without an account, it
+        knows nothing about you.
+      </li>
+      <li>You can delete your account and everything in it from the app at any time.</li>
+    </ul>
+
+    <h2>Using Specto without an account</h2>
+    <p>
+      Your library stays on your device, encrypted with a key kept in the device's secure storage
+      (Android Keystore or Apple Keychain). The app signs in to the server anonymously, only to use
+      the server functions described below. Nothing from your library is uploaded.
+    </p>
+
+    <h2>Using Specto with an account</h2>
+    <p>Specto's server (hosted by Supabase) stores:</p>
+    <ul>
+      <li>
+        <strong>Your login:</strong> email address, username and a value derived from your password.
+        Your real password never leaves your device. If you use Sign in with Google or Sign in with
+        Apple, the server receives the email address that service shares.
+      </li>
+      <li>
+        <strong>Your encrypted library:</strong> locked records with a random id, a revision number
+        and a timestamp. Their content (including your profile names) can only be opened with your
+        account key, which never reaches the server in readable form.
+      </li>
+      <li>
+        <strong>Locked copies of your account key:</strong> one locked with your password and one
+        with your recovery code, so you can open your library on a new device. Neither can be
+        opened by the server.
+      </li>
+      <li>
+        <strong>Helpers:</strong> if you choose a helper (someone who may manage your library), the
+        server stores who helps whom and a copy of your key sealed for that person. A helper can
+        read your library. You can see and remove your helpers in Settings at any time.
+      </li>
+      <li>
+        <strong>Technical logs:</strong> like any online service, the hosting keeps standard logs
+        (such as IP addresses and request times) for a short time to keep the service running and
+        secure. Failed username logins are kept for at most a day, to slow down password guessing.
+      </li>
+    </ul>
+    <p>
+      Your account key itself is kept on your devices: on Apple devices in the Keychain (synced by
+      iCloud Keychain), on Android in Google Block Store, which backs it up end-to-end encrypted with
+      your Google account. When you pair a new device or a TV, the key passes through the server
+      encrypted and is deleted within 10 minutes.
+    </p>
+
+    <h2>Services Specto connects to</h2>
+    <p>
+      Specto plays what you add yourself. To do that, your device connects directly to the servers
+      you add (your playlist or media server). Their own privacy policies apply to what they see.
+      Specto also uses these services:
+    </p>
+    <ul>
+      <li>
+        <strong>TMDB</strong> (The Movie Database) for posters and details. Requests that use
+        Specto's own TMDB key go through Specto's server, which passes them on and stores nothing.
+        TMDB then sees the titles being looked up, not who you are. With your own TMDB key, your
+        device asks TMDB directly.
+      </li>
+      <li>
+        <strong>Trakt and SIMKL</strong>, only if you connect them. Your device talks to them
+        directly; Specto's server only helps exchange the login tokens and stores nothing. The
+        tokens are kept in your encrypted library.
+      </li>
+      <li>
+        <strong>OpenSubtitles</strong> for subtitles. Your device asks OpenSubtitles directly, which
+        sees your IP address and the subtitles you search for.
+      </li>
+      <li>
+        <strong>RPDB and MDBList</strong>, only if you add your own key for them.
+      </li>
+      <li>
+        <strong>Chromecast and AirPlay</strong>, only when you cast. The stream is sent to the device
+        you choose.
+      </li>
+      <li>
+        <strong>Google and Apple sign-in</strong>, only if you choose them.
+      </li>
+    </ul>
+
+    <h2>On your device</h2>
+    <p>
+      Catalogues, artwork and downloads are kept on your device to make the app fast and to watch
+      offline. Saved catalogues are encrypted with a key that stays on the device. Deleting the app
+      removes them.
+    </p>
+
+    <h2>Deleting your account and data</h2>
+    <p>
+      In the app, go to <strong>Settings → Account → Delete account</strong>. This deletes your
+      login, username, encrypted library, locked keys and helper links from the server at once and
+      for good. The app also disconnects Trakt and SIMKL. If you can't use the app, email{" "}
+      <a href="mailto:devanjanssen@gmail.com">devanjanssen@gmail.com</a> from your account's email
+      address and your account will be deleted within 30 days.
+    </p>
+    <p>
+      Without an account, uninstalling the app deletes your library from the device.
+    </p>
+
+    <h2>Your rights</h2>
+    <p>
+      Under the GDPR you can ask to see, correct, export or delete the data about you, and object to
+      how it is used. Most of this you can do in the app; for anything else, email me. You can also
+      file a complaint with the Dutch data protection authority, the Autoriteit Persoonsgegevens.
+    </p>
+
+    <h2>Children</h2>
+    <p>Specto is not meant for children under 16 and doesn't knowingly collect their data.</p>
+
+    <h2>Changes</h2>
+    <p>
+      If this policy changes, the new version is posted on this page with a new date. Important
+      changes are also announced in the app.
+    </p>
+  </article>
+</Base>
+
+<style>
+  .policy {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 68ch;
+  }
+  .kicker,
+  .updated {
+    color: var(--muted);
+    font-size: 13px;
+  }
+  h1 {
+    font-size: clamp(30px, 3.4vw, 44px);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+  }
+  h2 {
+    font-size: clamp(19px, 1.6vw, 22px);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    margin-top: 24px;
+  }
+  .lede {
+    font-size: clamp(19px, 1.9vw, 24px);
+    line-height: 1.4;
+  }
+  p,
+  li {
+    line-height: 1.65;
+  }
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-left: 1.2em;
+    list-style: disc;
+  }
+  a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  a:hover {
+    color: var(--hover);
+  }
+</style>
