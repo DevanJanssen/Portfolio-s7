@@ -1,15 +1,14 @@
 ---
-import Base from '../../layouts/Base.astro'
+import Specto from '../../layouts/Specto.astro'
 ---
 
-<Base
+<Specto
   title="Specto privacy policy"
   description="How the Specto video player handles your data: an end-to-end encrypted library, no ads and no tracking."
 >
-  <article class="policy">
-    <p class="mono kicker">Specto</p>
+  <article class="doc">
     <h1>Privacy policy</h1>
-    <p class="mono updated">Last updated: 16 December 2026</p>
+    <p class="updated">Last updated: 16 December 2026</p>
 
     <p class="lede">
       Specto is a video player for your own playlists and media servers. Your library is encrypted
@@ -145,52 +144,4 @@ import Base from '../../layouts/Base.astro'
       changes are also announced in the app.
     </p>
   </article>
-</Base>
-
-<style>
-  .policy {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    max-width: 68ch;
-  }
-  .kicker,
-  .updated {
-    color: var(--muted);
-    font-size: 13px;
-  }
-  h1 {
-    font-size: clamp(30px, 3.4vw, 44px);
-    font-weight: 500;
-    letter-spacing: -0.025em;
-    line-height: 1.05;
-  }
-  h2 {
-    font-size: clamp(19px, 1.6vw, 22px);
-    font-weight: 500;
-    letter-spacing: -0.01em;
-    margin-top: 24px;
-  }
-  .lede {
-    font-size: clamp(19px, 1.9vw, 24px);
-    line-height: 1.4;
-  }
-  p,
-  li {
-    line-height: 1.65;
-  }
-  ul {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding-left: 1.2em;
-    list-style: disc;
-  }
-  a {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  a:hover {
-    color: var(--hover);
-  }
-</style>
+</Specto>

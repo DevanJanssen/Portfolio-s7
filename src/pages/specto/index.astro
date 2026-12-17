@@ -1,0 +1,171 @@
+---
+import Specto from '../../layouts/Specto.astro'
+
+const features = [
+  {
+    title: 'Your own sources',
+    text: 'M3U8 and Xtream Codes playlists, Jellyfin servers and, on Android, Stremio manifests.',
+  },
+  {
+    title: 'Live TV',
+    text: "Your playlist's groups and channels, with the TV guide and catch-up where the source has them.",
+  },
+  {
+    title: 'One library',
+    text: 'Films and series from every source together. The same title shows once, with a choice of where to play it from.',
+  },
+  {
+    title: 'Pick up where you left off',
+    text: 'Continue watching, a watchlist and search across everything you added.',
+  },
+  {
+    title: 'Profiles',
+    text: 'Each with its own watch progress, settings and connections.',
+  },
+  {
+    title: 'Playback',
+    text: 'Subtitles and audio tracks, AirPlay, Chromecast and Picture in Picture.',
+  },
+  {
+    title: 'Details',
+    text: 'Posters and information from TMDB; Trakt, SIMKL and OpenSubtitles when you connect them.',
+  },
+]
+---
+
+<Specto
+  title="Specto — a video player for your own playlists and media servers"
+  description="Specto is a video player for your own playlists and media servers, on iPhone, iPad, Apple TV, Mac and Android."
+>
+  <section class="hero">
+    <div class="light" aria-hidden="true"></div>
+    <img class="icon" src="/specto/icon.webp" alt="Specto app icon" width="112" height="112" />
+    <h1>One video player for your own playlists and media servers.</h1>
+    <p class="intro">
+      Specto plays what you add yourself, on iPhone, iPad, Apple TV, Mac and Android, with the same
+      library on every device.
+    </p>
+  </section>
+
+  <div class="doc">
+    <p class="lede">
+      Your own playlists, a media server and a manifest usually each need a different app, and
+      different apps again on Apple and Android. Specto plays all of them in one place.
+    </p>
+    <p>
+      Specto is only a video player. It comes with no content, playlists, channels or servers of its
+      own.
+    </p>
+
+    <h2>What it does</h2>
+    <dl class="rows">
+      {features.map((feature) => (
+        <div>
+          <dt>{feature.title}</dt>
+          <dd>{feature.text}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <h2>Private by design</h2>
+    <p>
+      Use Specto with or without an account. With an account, your library is encrypted on your
+      device before it syncs, so the server only stores data it can't open. No ads, no analytics and
+      no tracking. The <a href="/specto/privacy/">privacy policy</a> has the details, and the
+      <a href="/specto/terms/">terms of use</a> say what you can expect.
+    </p>
+
+    <h2>Questions</h2>
+    <p>
+      Email <a href="mailto:devanjanssen@gmail.com">devanjanssen@gmail.com</a> with questions or
+      problems.
+    </p>
+  </div>
+</Specto>
+
+<style>
+  .hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 56px 0 72px;
+  }
+  /* The house light: a soft pink light that comes up slowly behind the ring, as on the app's
+     splash. The only motion on the page. */
+  .light {
+    position: absolute;
+    /* centred on the icon: the hero's top padding plus half the icon */
+    top: calc(56px + 56px);
+    left: 50%;
+    width: min(600px, 130vw);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    background: radial-gradient(closest-side, var(--glow), transparent 72%);
+    pointer-events: none;
+    animation: lights 1.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes lights {
+    from {
+      opacity: 0;
+      scale: 0.8;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .light {
+      animation: none;
+    }
+  }
+  .icon {
+    position: relative;
+    width: 112px;
+    height: 112px;
+    border-radius: 25px;
+    box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.55);
+  }
+  h1 {
+    position: relative;
+    max-width: 16em;
+    margin: 36px 0 16px;
+    font-size: clamp(34px, 6vw, 52px);
+    font-weight: 300;
+    line-height: 1.12;
+    letter-spacing: 0.012em;
+    text-wrap: balance;
+  }
+  .intro {
+    position: relative;
+    max-width: 34em;
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 18px;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  .rows {
+    margin: 0 0 16px;
+    border-top: 1px solid var(--line);
+  }
+  .rows div {
+    display: grid;
+    grid-template-columns: 13em 1fr;
+    gap: 4px 24px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .rows dt {
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+  .rows dd {
+    margin: 0;
+    color: var(--ink-soft);
+  }
+  @media (max-width: 560px) {
+    .rows div {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,280 @@
+---
+// The Specto pages (/specto, privacy, terms) wear the app's own look, "House Lights Down"
+// (DESIGN.md in the Specto repo): a plum room, the artwork is the light, and pink is the one
+// house light that stays on. Not the portfolio's design: no sidebar, grain or portfolio type.
+import '@fontsource-variable/roboto-flex'
+
+interface Props {
+  title: string
+  description: string
+}
+
+const { title, description } = Astro.props
+const canonical = new URL(Astro.url.pathname, Astro.site)
+const path = Astro.url.pathname.replace(/\/?$/, '/')
+const links = [
+  { label: 'Privacy', href: '/specto/privacy/' },
+  { label: 'Terms', href: '/specto/terms/' },
+]
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#140E14" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#FFF7F9" media="(prefers-color-scheme: light)" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/specto/icon-180.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/specto/icon-180.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/specto/icon-180.png', Astro.site)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <header class="bar">
+      <a class="brand" href="/specto/" aria-current={path === '/specto/' ? 'page' : undefined}>
+        <img src="/specto/ring.webp" alt="" width="28" height="28" />
+        <span>Specto</span>
+      </a>
+      <nav aria-label="Specto">
+        {links.map((link) => (
+          <a href={link.href} aria-current={path === link.href ? 'page' : undefined}>
+            {link.label}
+          </a>
+        ))}
+      </nav>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="foot">
+      <p>
+        Specto is a video player made by <a href="/">Devan Janssen</a> in the Netherlands.
+      </p>
+      <p>
+        <a href="mailto:devanjanssen@gmail.com">devanjanssen@gmail.com</a>
+        <span aria-hidden="true">·</span>
+        <a href="/specto/privacy/">Privacy</a>
+        <span aria-hidden="true">·</span>
+        <a href="/specto/terms/">Terms</a>
+      </p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  /* Colours from the app's Android theme (DESIGN.md → Colors), light and dark. */
+  :root {
+    --ground: #140e14;
+    --raised: #211921;
+    --ink: #ede3ea;
+    --ink-soft: #cdbec7;
+    --line: #4f434c;
+    --pink: #e8578a;
+    --glow: rgb(232 87 138 / 0.6);
+    --font: 'Roboto Flex Variable', 'Roboto', system-ui, sans-serif;
+    --side: clamp(20px, 5vw, 48px);
+    --measure: 66ch;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --ground: #fff7f9;
+      --raised: #f6eaef;
+      --ink: #22181f;
+      --ink-soft: #54434e;
+      --line: #d7c1cc;
+      --pink: #a82d60;
+      --glow: rgb(232 87 138 / 0.32);
+      color-scheme: light;
+    }
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  html {
+    background: var(--ground);
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: var(--line) var(--ground);
+  }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.6;
+    letter-spacing: 0.02em;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--pink);
+    color: var(--ground);
+  }
+  :focus-visible {
+    outline: 2px solid var(--pink);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    transition: text-decoration-color 160ms ease-out;
+  }
+  a:hover {
+    text-decoration-color: var(--pink);
+  }
+  img {
+    display: block;
+  }
+
+  .skip {
+    position: absolute;
+    left: var(--side);
+    top: -100px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--ground);
+    text-decoration: none;
+    z-index: 10;
+  }
+  .skip:focus {
+    top: 12px;
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px var(--side);
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 17px;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+  }
+  .bar nav {
+    display: flex;
+    gap: 4px;
+  }
+  .bar nav a {
+    padding: 8px 14px;
+    border-radius: 999px;
+    color: var(--ink-soft);
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    transition:
+      background-color 160ms ease-out,
+      color 160ms ease-out;
+  }
+  .bar nav a:hover {
+    background: var(--raised);
+    color: var(--ink);
+  }
+  /* The chosen tab is the one pink thing in the bar, as in the app. */
+  .bar nav a[aria-current='page'] {
+    color: var(--pink);
+  }
+
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: calc(var(--measure) + 2 * var(--side));
+    margin: 0 auto;
+    padding: 24px var(--side) 96px;
+  }
+
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding: 28px var(--side) 36px;
+    border-top: 1px solid var(--line);
+    color: var(--ink-soft);
+    font-size: 14px;
+  }
+  .foot p {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Reading pages (privacy, terms) and the page copy. App type: light, open display;
+     medium titles; body with a little extra line height for light text on dark. */
+  .doc h1 {
+    margin: 32px 0 8px;
+    font-size: clamp(32px, 5vw, 45px);
+    font-weight: 300;
+    line-height: 1.15;
+    letter-spacing: 0.015em;
+    text-wrap: balance;
+  }
+  .doc .updated {
+    margin: 0 0 40px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+  .doc .lede {
+    font-size: clamp(19px, 2.2vw, 22px);
+    font-weight: 300;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+  }
+  .doc h2 {
+    margin: 48px 0 12px;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-wrap: balance;
+  }
+  .doc p {
+    margin: 0 0 16px;
+  }
+  .doc ul {
+    margin: 0 0 16px;
+    padding-left: 1.2em;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .doc li::marker {
+    color: var(--ink-soft);
+  }
+  .doc strong {
+    font-weight: 600;
+  }
+</style>
