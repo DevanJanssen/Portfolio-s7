@@ -22,7 +22,10 @@ import Specto from '../../layouts/Specto.astro'
 
     <h2>The short version</h2>
     <ul>
-      <li>No ads, no analytics, no tracking and no selling of data.</li>
+      <li>
+        No ads, no tracking, no selling of data and no analytics of my own. One Google component in
+        the Android app sends Google technical data (see ML Kit below).
+      </li>
       <li>
         Your playlists, servers, logins, API keys, profiles, settings, watch progress and watchlist
         are end-to-end encrypted. The server only stores locked data it can't open.
@@ -130,6 +133,14 @@ import Specto from '../../layouts/Specto.astro'
       <li>
         <strong>OpenSubtitles</strong> for subtitles. Your device asks OpenSubtitles directly, which
         sees your IP address and the subtitles you search for.
+      </li>
+      <li>
+        <strong>Google ML Kit</strong>, only in the Android app, to translate subtitles and scan QR
+        codes. This happens on your device: the subtitles and pictures are not sent to Google. ML
+        Kit downloads the languages it needs from Google and sends Google technical data to keep it
+        working and see how it is used: device and app information, an identifier for the
+        installation, and performance and error data. Google says this identifier is not meant to
+        identify you or your device.
       </li>
       <li>
         <strong>RPDB and MDBList</strong>, only if you add your own key for them.
