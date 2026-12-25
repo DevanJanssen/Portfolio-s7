@@ -8,7 +8,7 @@ import Specto from '../../layouts/Specto.astro'
 >
   <article class="doc">
     <h1>Privacy policy</h1>
-    <p class="updated">Last updated: 16 December 2026</p>
+    <p class="updated">Last updated: 25 December 2026</p>
 
     <p class="lede">
       Specto is a video player for your own playlists and media servers. Your library is encrypted
@@ -28,8 +28,8 @@ import Specto from '../../layouts/Specto.astro'
         are end-to-end encrypted. The server only stores locked data it can't open.
       </li>
       <li>
-        With an account, the server knows your email address and username. Without an account, it
-        knows nothing about you.
+        With an account, the server knows your email address, but not your name or what is in your
+        library. Without an account, it knows nothing about you.
       </li>
       <li>You can delete your account and everything in it from the app at any time.</li>
     </ul>
@@ -45,9 +45,11 @@ import Specto from '../../layouts/Specto.astro'
     <p>Specto's server (hosted by Supabase) stores:</p>
     <ul>
       <li>
-        <strong>Your login:</strong> email address, username and a value derived from your password.
-        Your real password never leaves your device. If you use Sign in with Google or Sign in with
-        Apple, the server receives the email address that service shares.
+        <strong>Your login:</strong> email address and a value derived from your password. Your real
+        password never leaves your device. If you use Sign in with Google or Sign in with Apple, the
+        server keeps the email address and account number that service shares. Your first name is
+        only used in the app, as your profile name, and is stored encrypted. The server doesn't keep
+        your name or photo.
       </li>
       <li>
         <strong>Your encrypted library:</strong> locked records with a random id, a revision number
@@ -55,26 +57,35 @@ import Specto from '../../layouts/Specto.astro'
         account key, which never reaches the server in readable form.
       </li>
       <li>
-        <strong>Locked copies of your account key:</strong> one locked with your password and one
-        with your recovery code, so you can open your library on a new device. Neither can be opened
-        by the server.
+        <strong>Locked copies of your account key:</strong> one locked with your password and, only
+        if you make a recovery code, one locked with that code, so you can open your library on a
+        new device. The server can't open them.
+      </li>
+      <li>
+        <strong>Your helper code:</strong> a random code you can give to someone who wants you as
+        their helper. It gives no access to your account or library. With it the server keeps a
+        public key, used to seal a library's key for you.
       </li>
       <li>
         <strong>Helpers:</strong> if you choose a helper (someone who may manage your library), the
         server stores who helps whom and a copy of your key sealed for that person. A helper can
-        read your library. You can see and remove your helpers in Settings at any time.
+        read and change everything in your library, including your watch progress and watchlist, and
+        can set a new password for you. You see each other's profile name, which the server can't
+        read. You can see and remove your helpers in Settings at any time.
       </li>
       <li>
         <strong>Technical logs:</strong> like any online service, the hosting keeps standard logs
         (such as IP addresses and request times) for a short time to keep the service running and
-        secure. Failed username logins are kept for at most a day, to slow down password guessing.
+        secure.
       </li>
     </ul>
     <p>
       Your account key itself is kept on your devices: on Apple devices in the Keychain (synced by
       iCloud Keychain), on Android in Google Block Store, which backs it up end-to-end encrypted
-      with your Google account. When you pair a new device or a TV, the key passes through the
-      server encrypted and is deleted within 10 minutes.
+      with your Google account. When you sign in on another device with a code, the key passes
+      through the server encrypted and is deleted as soon as that device has it. The code works for
+      10 minutes. The names of the two devices and a scrambled form of the IP address are deleted
+      within two hours, together with a key that was never picked up.
     </p>
 
     <h2>Services Specto connects to</h2>
@@ -85,10 +96,31 @@ import Specto from '../../layouts/Specto.astro'
     </p>
     <ul>
       <li>
+        <strong>Resend</strong>, which sends the emails with your sign-up and password reset codes.
+        It receives your email address and the email itself.
+      </li>
+      <li>
         <strong>TMDB</strong> (The Movie Database) for posters and details. Requests that use
         Specto's own TMDB key go through Specto's server, which passes them on and stores nothing.
         TMDB then sees the titles being looked up, not who you are. With your own TMDB key, your
-        device asks TMDB directly.
+        device asks TMDB directly. Pictures always come straight from TMDB, which then sees your IP
+        address.
+      </li>
+      <li>
+        <strong>TheSportsDB</strong> for the football schedule. Specto's server fetches it, and it
+        is the same for everyone. Which of your channels show a match is worked out on your device.
+      </li>
+      <li>
+        <strong>IntroDB</strong> for the times of intros and credits, only while skipping intros is
+        on. Your device asks IntroDB directly, which sees your IP address and the episode.
+      </li>
+      <li>
+        <strong>YouTube</strong> for pictures of trailers. Your device loads them directly, so
+        YouTube sees your IP address. Trailers open in YouTube or Vimeo.
+      </li>
+      <li>
+        <strong>Stremio's public catalogue</strong>, only on Android and only with a manifest you
+        add. Your device asks it for details and posters the manifest doesn't have.
       </li>
       <li>
         <strong>Trakt and SIMKL</strong>, only if you connect them. Your device talks to them
@@ -103,8 +135,7 @@ import Specto from '../../layouts/Specto.astro'
         <strong>RPDB and MDBList</strong>, only if you add your own key for them.
       </li>
       <li>
-        <strong>Chromecast and AirPlay</strong>, only when you cast. The stream is sent to the
-        device you choose.
+        <strong>AirPlay</strong>, only when you use it. The stream is sent to the device you choose.
       </li>
       <li>
         <strong>Google and Apple sign-in</strong>, only if you choose them.
@@ -121,8 +152,8 @@ import Specto from '../../layouts/Specto.astro'
     <h2>Deleting your account and data</h2>
     <p>
       In the app, go to <strong>Settings → Account → Delete account</strong>. This deletes your
-      login, username, encrypted library, locked keys and helper links from the server at once and
-      for good. The app also disconnects Trakt and SIMKL. If you can't use the app, email{' '}
+      login, helper code, encrypted library, locked keys and helper links from the server at once
+      and for good. The app also disconnects Trakt and SIMKL. If you can't use the app, email{' '}
       <a href="mailto:devanjanssen@gmail.com">devanjanssen@gmail.com</a> from your account's email
       address and your account will be deleted within 30 days.
     </p>
